@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Admin Sidebar -->
+    <div class="admin-container">
+        <nav class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-store"></i> ShopEasy</h2>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="#dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#products">
+                        <i class="fas fa-box"></i> Products
+                    </a>
+                </li>
+                <li>
+                    <a href="#orders">
+                        <i class="fas fa-shopping-bag"></i> Orders
+                    </a>
+                </li>
+                <li>
+                    <a href="#customers">
+                        <i class="fas fa-users"></i> Customers
+                    </a>
+                </li>
+                <li>
+                    <a href="#analytics">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <p>Welcome, <span id="adminName">Owner</span></p>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="pageTitle">Dashboard Overview</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </header>
+            
+            <div class="admin-content" id="adminContent">
+                <!-- Dashboard Content -->
+                <div id="dashboardContent" class="dashboard-content">
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card sales">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Sales</h3>
+                                <p class="stat-value" id="totalSales">$0.00</p>
+                                <span class="stat-change" id="salesChange">+0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card orders">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Orders</h3>
+                                <p class="stat-value" id="totalOrders">0</p>
+                                <span class="stat-change" id="ordersChange">+0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card products">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Products</h3>
+                                <p class="stat-value" id="totalProducts">0</p>
+                                <span class="stat-change" id="productsChange">+0%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card customers">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Customers</h3>
+                                <p class="stat-value" id="totalCustomers">0</p>
+                                <span class="stat-change" id="customersChange">+0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts and Tables -->
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <h3><i class="fas fa-chart-line"></i> Sales Overview</h3>
+                            <div class="chart-container">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3><i class="fas fa-boxes"></i> Top Products</h3>
+                            <div class="table-container">
+                                <table id="topProductsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Sales</th>
+                                            <th>Revenue</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="card full-width">
+                            <h3><i class="fas fa-history"></i> Recent Orders</h3>
+                            <div class="table-container">
+                                <table id="recentOrdersTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Order ID</th>
+                                            <th>Customer</th>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Will be populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Products Management Content (Hidden by default) -->
+                <div id="productsContent" class="products-management" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-box"></i> Product Management</h3>
+                            <button class="btn btn-success" id="addProductBtn">
+                                <i class="fas fa-plus"></i> Add New Product
+                            </button>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table id="productsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Form Modal -->
+                    <div class="modal" id="productModal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h3><i class="fas fa-edit"></i> Product Form</h3>
+                                <button class="close-modal">&times;</button>
+                            </div>
+                            <form id="productForm">
+                                <input type="hidden" id="productId">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="productName">Product Name *</label>
+                                        <input type="text" id="productName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="productPrice">Price ($) *</label>
+                                        <input type="number" id="productPrice" step="0.01" min="0" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="productCategory">Category</label>
+                                        <select id="productCategory">
+                                            <option value="electronics">Electronics</option>
+                                            <option value="clothing">Clothing</option>
+                                            <option value="home">Home & Garden</option>
+                                            <option value="books">Books</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="productStock">Stock Quantity *</label>
+                                        <input type="number" id="productStock" min="0" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productDescription">Description</label>
+                                    <textarea id="productDescription" rows="3"></textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productImage">Image URL</label>
+                                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg">
+                                    <small>Leave empty to use default image</small>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="productStatus">Status</label>
+                                    <select id="productStatus">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="outofstock">Out of Stock</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Product</button>
+                                    <button type="button" class="btn btn-secondary close-modal">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orders Management Content (Hidden by default) -->
+                <div id="ordersContent" class="orders-management" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-shopping-bag"></i> Order Management</h3>
+                            <div class="filter-options">
+                                <select id="orderFilter">
+                                    <option value="all">All Orders</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="processing">Processing</option>
+                                    <option value="shipped">Shipped</option>
+                                    <option value="delivered">Delivered</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table id="ordersTable">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Other sections will be similar -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
